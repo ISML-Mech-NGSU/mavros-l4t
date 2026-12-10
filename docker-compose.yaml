@@ -1,7 +1,9 @@
 services:
   mavros:
+    build: .
     image: mavros_l4t:latest
     container_name: mavros
+    restart: always
     network_mode: host
     devices:
       - /dev/ttyACM0:/dev/ttyACM0
