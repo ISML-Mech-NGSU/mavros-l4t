@@ -1,0 +1,17 @@
+# ASV2 用（値は接続表に準拠）
+# 各 Jetson で一度だけ: ln -s docker-compose.asv2.yaml docker-compose.yaml
+services:
+  mavros:
+    build: .
+    image: mavros_l4t:latest
+    container_name: mavros
+    restart: always
+    network_mode: host
+    devices:
+      - /dev/ttyACM0:/dev/ttyACM0
+    environment:
+      - ROS_DOMAIN_ID=0
+      - ROS_NAMESPACE=/asv2
+      - GCS_IP=192.168.11.21
+      - GCS_PORT=14552
+      - TGT_SYSTEM=2
